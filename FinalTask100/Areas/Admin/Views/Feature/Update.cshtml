@@ -1,0 +1,41 @@
+﻿@model UpdateFeatureVM
+
+@{
+    ViewData["Title"] = "Update";
+}
+
+<main>
+    <div class="container" style="margin-left : 250px">
+        <form method="post" enctype="multipart/form-data">
+            <a asp-action="Update" class="btn btn-success"></a>
+            <img src="~/assets/img/@Model.Image"/>
+            <div class="mb-3">
+                <label asp-for="Image" class="form-label">Image</label>
+                <input asp-for="Image" type="file" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                <span asp-validation-for="Image" class="label label-important"></span>
+
+            </div>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Title</label>
+                <input asp-for="Title" type="text" class="form-control" id="exampleInputPassword1">
+                <span asp-validation-for="Title" class="label label-important"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Description</label>
+                <input asp-for="Description" type="text" class="form-control" id="exampleInputPassword1">
+                <span asp-validation-for="Description" class="label label-important"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="About" class=" form-label">About</label>
+                <input asp-for="About" type="text" class="form-control" id="exampleInputPassword1">
+                <span asp-validation-for="About" class="label label-important"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <a asp-action="Index" class="btn btn-light">Back to List</a>
+
+
+        </form>
+    </div>
+</main>
+

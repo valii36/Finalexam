@@ -1,0 +1,27 @@
+﻿
+@model LoginVM
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<main>
+    <div class="container" style="margin-left : 250px">
+        <form method="post" asp-action="Login">
+            <div class="mb-3">
+                <input asp-for="UserName" class="form-control" placeholder="Username" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <input asp-for="Password" class="form-control" placeholder="Şifrə" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <input asp-for="RememberMe" type="checkbox" /> Məni xatırla
+            </div>
+            <span asp-validation-summary="All" class="text-danger"></span>
+            <button type="submit" class="btn btn-primary w-100">Daxil ol</button>
+        </form>
+    </div>
+</main>
+

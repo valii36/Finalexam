@@ -1,0 +1,41 @@
+﻿@model List<Feature>
+
+<main>
+    <div class="container" style="margin-left : 250px">
+        <a asp-action="Create" class="btn btn-success">Create</a>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Image</th>
+                    <th scope="col">Titile</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">About</th>
+                    <th scope="col">Operation</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        
+                        <td>
+                            <img src="~/assets/img/@item.Image" height="80px" width="80px"/>
+                        </td>
+                        <td>@item.Title</td>
+                        <td>@item.Description</td>
+                        <td>@item.About</td>
+                        <td>
+                            <form method="post" >
+                                <button asp-action="Delete" type="submit"  asp-route-id="@item.Id" class="btn btn-danger">Delete</button>
+                            </form>
+                            <a asp-action="Detail" asp-route-id="@item.Id" class="btn btn-info">Detail</a>
+                            <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-success">Update</a>
+                        </td>
+                    </tr>
+                }
+               
+                
+            </tbody>
+        </table>
+    </div>
+</main>
